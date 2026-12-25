@@ -32,6 +32,7 @@
     "icons:build": "tsx ./dev/buildIcons.ts",
     "tgs:avif": "tsx ./dev/tgsToAvif.ts",
     "test": "cross-env APP_ENV=test vitest run --silent=true",
+    "test:fleetspot": "vitest run --config src/fleetspot/vitest.config.ts",
     "postinstall": "node -e \"require('fs').rmSync('.cache', { recursive: true, force: true })\"",
     "postversion": "echo $(node -p \"require('./package.json').version\") > public/version.txt && git commit --amend --no-verify --no-edit public/version.txt",
     "session:create": "tsx ./dev/createSession.ts",
