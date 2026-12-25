@@ -11,6 +11,7 @@ Chats and the Telegram login stay in the person's browser. FleetSpot's servers n
 - `index.html`, `vite.config.ts`: start through the gate, and build the erase page.
 - `src/util/websync.ts`: off. It reports a sign-in to Telegram's own website.
 - Icons and logo.
+- `server/`, `Dockerfile`, `.github/workflows/image.yml`: serve the app, and let only the site in `FLEETSPOT_ORIGIN` show it.
 
 `public/fleetspot.json` names the FleetSpot address for development. The server replaces it.
 
