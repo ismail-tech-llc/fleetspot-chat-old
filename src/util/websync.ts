@@ -1,7 +1,6 @@
 import { getGlobal } from '../global';
 
 import { APP_CODE_NAME, DEBUG } from '../config';
-import { IS_TAURI } from './browser/globalEnvironment';
 import { hasStoredSession } from './sessions';
 
 const WEBSYNC_URLS = [
@@ -12,6 +11,8 @@ const WEBSYNC_URLS = [
 const WEBSYNC_VERSION = `${APP_VERSION} ${APP_CODE_NAME}`;
 const WEBSYNC_KEY = 'tgme_sync';
 const WEBSYNC_TIMEOUT = 86400;
+// It tells t.me who is signed in to Telegram's own website, which this app is not
+const IS_WEBSYNC_OFF: boolean = true;
 
 const getTs = () => {
   return Math.floor(Number(new Date()) / 1000);
@@ -28,7 +29,7 @@ const saveSync = (authed: boolean) => {
 let lastTimeout: number | undefined;
 
 export const forceWebsync = (authed: boolean) => {
-  if (IS_TAURI) return undefined;
+  if (IS_WEBSYNC_OFF) return undefined;
   const currentTs = getTs();
 
   const { canRedirect, ts } = JSON.parse(localStorage.getItem(WEBSYNC_KEY) || '{}');
@@ -70,13 +71,13 @@ export const forceWebsync = (authed: boolean) => {
 };
 
 export function stopWebsync() {
-  if (DEBUG || IS_TAURI) return;
+  if (DEBUG || IS_WEBSYNC_OFF) return;
 
   if (lastTimeout) clearTimeout(lastTimeout);
 }
 
 export function startWebsync() {
-  if (DEBUG || IS_TAURI) {
+  if (DEBUG || IS_WEBSYNC_OFF) {
     return;
   }
 
